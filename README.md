@@ -61,7 +61,7 @@ The GitHub Actions workflow runs the Node and Python checks on pushes and pull r
 - [Security, operations, backup and incident runbooks](docs/operations.md)
 - [OpenAPI document](docs/openapi.yaml)
 - [Postman collection](docs/postman_collection.json)
-- [Database schema](api/db/schema.sql)
+- [Database schema migration](api/db/migrations/001_initial.sql)
 
 ## Demo data and credentials
 
