@@ -1,0 +1,67 @@
+openapi: 3.1.0
+info:
+  title: MediCore Hospital Operations API
+  version: 1.0.0
+  description: Synthetic-data educational API. Never use for real patient or payment data.
+servers:
+  - url: http://localhost:4000/api/v1
+paths:
+  /auth/login:
+    post:
+      summary: Authenticate a seeded development user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+      responses:
+        "200": { description: Access token and user role }
+        "400": { description: Invalid input }
+        "401": { description: Invalid credentials }
+  /appointments:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List appointments visible to the authenticated user
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        "200": { description: Paginated appointment list }
+        "401": { description: Missing or invalid token }
+        "403": { description: Role or resource access denied }
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Book an appointment; conflicting provider slots are rejected transactionally
+      responses:
+        "201": { description: Appointment created }
+        "409": { description: Provider slot conflicts with an existing booking }
+  /patients:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Search patients; patient role is restricted to their own record
+      responses:
+        "200": { description: Patient results }
+  /health/live:
+    get:
+      responses:
+        "200": { description: Process is live }
+  /health/ready:
+    get:
+      responses:
+        "200": { description: Database is ready }
+        "503": { description: Dependency unavailable }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

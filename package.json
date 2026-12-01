@@ -1,0 +1,20 @@
+{
+  "name": "medicore",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Synthetic-data hospital operations platform",
+  "workspaces": [
+    "web",
+    "api"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n web,api -c cyan,green \"npm run dev -w web\" \"npm run dev -w api\"",
+    "build": "npm run build -w web && npm run build -w api",
+    "lint": "npm run lint -w web && npm run lint -w api",
+    "test": "npm test -w api",
+    "typecheck": "npm run typecheck -w api && npm run typecheck -w web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
